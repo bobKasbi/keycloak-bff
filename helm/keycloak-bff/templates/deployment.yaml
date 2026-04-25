@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry-auth
+      containers:
+        - name: {{ .Release.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: KEYCLOAK_BASE_URL
+              value: "{{ .Values.env.KEYCLOAK_BASE_URL }}"
+            - name: KEYCLOAK_REALM
+              value: "{{ .Values.env.KEYCLOAK_REALM }}"
+            - name: KEYCLOAK_ADMIN_USER
+              value: "{{ .Values.env.KEYCLOAK_ADMIN_USER }}"
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              value: "{{ .Values.env.KEYCLOAK_ADMIN_PASSWORD }}"
+            - name: CORS_ORIGIN
+              value: "{{ .Values.env.CORS_ORIGIN }}"

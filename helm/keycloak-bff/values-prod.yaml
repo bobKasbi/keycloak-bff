@@ -1,0 +1,20 @@
+namespace: keycloak-system
+
+image:
+    repository: keycloak-bff
+    tag: dev-1
+    pullPolicy: IfNotPresent
+
+service:
+    port: 3000
+
+ingress:
+    host: api.dashboard-app.net
+    tlsSecretName: keycloak-tls
+
+env:
+    CORS_ORIGIN: "https://dashboard-app.net"
+    KEYCLOAK_BASE_URL: "http://keycloak-keycloak.keycloak-system.svc.cluster.local:8080"
+    KEYCLOAK_REALM: "dashboard-ui"
+    KEYCLOAK_ADMIN_USER: "testUser"
+    KEYCLOAK_ADMIN_PASSWORD: "test1234"
