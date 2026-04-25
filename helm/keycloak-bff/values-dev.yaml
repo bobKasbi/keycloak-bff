@@ -17,4 +17,4 @@ env:
     KEYCLOAK_BASE_URL: "http://keycloak-keycloak.keycloak-system.svc.cluster.local:8080"
     KEYCLOAK_REALM: "dashboard-dev"
     KEYCLOAK_ADMIN_USER: "amin-dev"
-    KEYCLOAK_ADMIN_PASSWORD: "test12345"
+    KEYCLOAK_ADMIN_PASSWORD: "CHANGE_ME"
